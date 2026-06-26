@@ -16,13 +16,14 @@ import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.util.AntPathMatcher;
 import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.ModelAndView;
 
-import javax.servlet.http.Cookie;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
@@ -48,9 +49,9 @@ public class SecurityInterceptor implements HandlerInterceptor {
     @Autowired
     private JwtTokenProvider jwtTokenProvider;
 
-    private DataSourceRouting dataSourceRouting;
+    private final DataSourceRouting dataSourceRouting;
 
-    public SecurityInterceptor(DataSourceRouting dataSourceRouting, String... anonUrls) {
+    public SecurityInterceptor(@Lazy DataSourceRouting dataSourceRouting, String... anonUrls) {
         // 数据源
         this.dataSourceRouting = dataSourceRouting;
         if (anonUrls != null) {
